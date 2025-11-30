@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Kelas 1 SD</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; line-height: 1.6; }
+        .box { padding: 15px; border: 1px solid #ccc; margin-bottom: 15px; border-radius: 8px; }
+        .btn { padding: 10px 15px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: #45A049; }
+        #timer { font-size: 20px; font-weight: bold; color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Kuis Kelas 1 SD</h2>
+<p><b>Waktu tersisa: <span id="timer">20:00</span></b></p>
+
+<form id="quizForm">
+
+    <h3>▶ Soal Pilihan Ganda</h3>
+
+    <div class="box">
+        1. Warna langit saat siang adalah… <br>
+        <input type="radio" name="q1" value="b"> Biru <br>
+        <input type="radio" name="q1" value="a"> Merah <br>
+        <input type="radio" name="q1" value="c"> Hijau <br>
+    </div>
+
+    <div class="box">
+        2. Yang digunakan untuk menulis adalah… <br>
+        <input type="radio" name="q2" value="b"> Pensil <br>
+        <input type="radio" name="q2" value="a"> Sendok <br>
+        <input type="radio" name="q2" value="c"> Sepatu <br>
+    </div>
+
+    <div class="box">
+        3. Ayah bekerja di… <br>
+        <input type="radio" name="q3" value="c"> Kantor <br>
+        <input type="radio" name="q3" value="a"> Kamar mandi <br>
+        <input type="radio" name="q3" value="b"> Tempat tidur <br>
+    </div>
+
+    <div class="box">
+        4. Hewan yang bisa terbang adalah… <br>
+        <input type="radio" name="q4" value="b"> Burung <br>
+        <input type="radio" name="q4" value="a"> Ikan <br>
+        <input type="radio" name="q4" value="c"> Kucing <br>
+    </div>
+
+    <div class="box">
+        5. Kita makan dengan… <br>
+        <input type="radio" name="q5" value="b"> Mulut <br>
+        <input type="radio" name="q5" value="a"> Telinga <br>
+        <input type="radio" name="q5" value="c"> Mata <br>
+    </div>
+
+    <div class="box">
+        6. Matahari terbit di… <br>
+        <input type="radio" name="q6" value="a"> Timur <br>
+        <input type="radio" name="q6" value="b"> Barat <br>
+        <input type="radio" name="q6" value="c"> Utara <br>
+    </div>
+
+    <div class="box">
+        7. Hari setelah Senin adalah… <br>
+        <input type="radio" name="q7" value="b"> Selasa <br>
+        <input type="radio" name="q7" value="a"> Minggu <br>
+        <input type="radio" name="q7" value="c"> Jumat <br>
+    </div>
+
+    <div class="box">
+        8. Buah yang berwarna kuning adalah… <br>
+        <input type="radio" name="q8" value="a"> Pisang <br>
+        <input type="radio" name="q8" value="b"> Semangka <br>
+        <input type="radio" name="q8" value="c"> Mangga muda <br>
+    </div>
+
+    <div class="box">
+        9. Yang digunakan untuk tidur adalah… <br>
+        <input type="radio" name="q9" value="b"> Kasur <br>
+        <input type="radio" name="q9" value="a"> Piring <br>
+        <input type="radio" name="q9" value="c"> Payung <br>
+    </div>
+
+    <div class="box">
+        10. Tempat untuk belajar adalah… <br>
+        <input type="radio" name="q10" value="a"> Sekolah <br>
+        <input type="radio" name="q10" value="b"> Pasar <br>
+        <input type="radio" name="q10" value="c"> Dapur <br>
+    </div>
+
+    <h3>▶ Soal Uraian (Tidak Dinilai)</h3>
+
+    <div class="box">
+        11. Sebutkan satu warna! <br>
+        <input type="text" name="u1">
+    </div>
+    <div class="box">
+        12. Sebutkan satu hewan! <br>
+        <input type="text" name="u2">
+    </div>
+    <div class="box">
+        13. Apa kegiatanmu di pagi hari? <br>
+        <input type="text" name="u3">
+    </div>
+    <div class="box">
+        14. Sebutkan satu benda di kelas! <br>
+        <input type="text" name="u4">
+    </div>
+    <div class="box">
+        15. Apa warna pisang? <br>
+        <input type="text" name="u5">
+    </div>
+    <div class="box">
+        16. Tuliskan nama temanmu! <br>
+        <input type="text" name="u6">
+    </div>
+    <div class="box">
+        17. Kamu berangkat sekolah naik apa? <br>
+        <input type="text" name="u7">
+    </div>
+    <div class="box">
+        18. Sebutkan satu buah! <br>
+        <input type="text" name="u8">
+    </div>
+    <div class="box">
+        19. Sebutkan nama guru! <br>
+        <input type="text" name="u9">
+    </div>
+    <div class="box">
+        20. Tulis satu kalimat sederhana! <br>
+        <input type="text" name="u10">
+    </div>
+
+    <button type="button" class="btn" onclick="finishQuiz()">Selesai</button>
+</form>
+
+<h3 id="result"></h3>
+
+<script>
+// TIMER 20 MENIT
+let time = 20 * 60; 
+let timer = document.getElementById("timer");
+
+setInterval(function () {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    if (seconds < 10) seconds = "0" + seconds;
+
+    timer.textContent = minutes + ":" + seconds;
+
+    if (time <= 0) {
+        finishQuiz();
+    }
+
+    time--;
+}, 1000);
+
+// JAWABAN BENAR
+const answers = {
+    q1:"b", q2:"b", q3:"c", q4:"b", q5:"b",
+    q6:"a", q7:"b", q8:"a", q9:"b", q10:"a"
+};
+
+function finishQuiz() {
+    let score = 0;
+
+    for (let key in answers) {
+        let chosen = document.querySelector('input[name="'+key+'"]:checked');
+        if (chosen && chosen.value === answers[key]) {
+            score++;
+        }
+    }
+
+    document.getElementById("result").innerHTML =
+        "<b>Nilai Kamu: " + (score * 10) + "</b><br>(Soal uraian tidak dinilai)";
+}
+</script>
+
+</body>
+</html>
